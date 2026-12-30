@@ -90,3 +90,4 @@ the checks, the AI instructions and the output tidying. Setup steps are in [BACK
 - Updated the Vite config so the backend can run locally
 - Set up the environment variable template and `.gitignore`
 - Documented the backend in the README.
+-  Set up the Gemini API key and deployed the backend on Vercel
