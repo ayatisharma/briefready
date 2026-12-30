@@ -1,4 +1,4 @@
-# BriefReady (front end)
+# BriefReady (front end) by Ayati SHARMA
 
 Turns a vague client message into a brief that shows its proof. Team Quantum Duo.
 
