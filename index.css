@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f9f5ea;
+  --color-sheet: #fffdf7;
+  --color-ink: #16213f;
+  --color-soft: #4a5270;
+  --color-marker: #fbe07a;
+  --color-margin: #a8432c;
+  --color-ok: #2f6b37;
+  --color-ok-bg: #e2f0de;
+  --color-warn: #8f5a00;
+  --color-warn-bg: #fdeac0;
+  --color-gap: #a13326;
+  --color-gap-bg: #f9ddd6;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+body { @apply bg-paper font-sans text-ink antialiased; }
+h1, h2, h3 { @apply font-display font-semibold; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+::selection { background: var(--color-marker); }
+
+@layer components {
+  .sheet { @apply rounded-lg border-2 border-ink bg-sheet shadow-[4px_4px_0_var(--color-ink)]; }
+  .btn { @apply cursor-pointer rounded-md border-2 border-ink px-4 py-2 text-sm font-semibold hover:bg-marker disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent; }
+  .btn-main { @apply bg-ink text-sheet hover:bg-ink/85 disabled:hover:bg-ink; }
+  .link { @apply cursor-pointer text-sm font-medium underline underline-offset-4 hover:bg-marker; }
+  .field { @apply w-full rounded-md border border-ink/40 bg-white px-3 py-2 text-sm; }
+  .title-mark { background: linear-gradient(transparent 62%, var(--color-marker) 62%); }
+  mark { @apply cursor-pointer rounded-sm text-ink; background: rgb(251 224 122 / 0.45); box-decoration-break: clone; }
+  mark.active { background: var(--color-marker); box-shadow: 0 2px 0 var(--color-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Dark mode swaps the colour tokens, so every screen follows. */
+html.dark {
+  color-scheme: dark;
+  --color-paper: #101526;
+  --color-sheet: #1a2138;
+  --color-ink: #eef0f8;
+  --color-soft: #b4bbd3;
+  --color-marker: #6b5610;
+  --color-margin: #e0765c;
+  --color-ok: #8fd69a;
+  --color-ok-bg: #173421;
+  --color-warn: #f3c464;
+  --color-warn-bg: #3a2d0c;
+  --color-gap: #f59a8c;
+  --color-gap-bg: #3d1c19;
+}
+html.dark .bg-white, html.dark .field { background-color: #222b46; }
+html.dark mark { background: rgb(107 86 16 / 0.6); }
+html.dark mark.active { background: var(--color-marker); }
+
+/* The highlighter sweeps across the words you picked. */
+mark.active { animation: sweep 0.5s ease-out; }
+@keyframes sweep { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+mark.active { background-image: linear-gradient(var(--color-marker), var(--color-marker)) !important; background-repeat: no-repeat !important; background-color: transparent !important; }
+
+@media (prefers-reduced-motion: reduce) { mark.active { animation: none; } }

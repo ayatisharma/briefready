@@ -7,7 +7,7 @@ import PointsTab from './components/PointsTab.jsx'
 import { BriefTab, ChecklistTab } from './components/BriefTab.jsx'
 import QuestionsTab, { questionList } from './components/QuestionsTab.jsx'
 import ReplyTab from './components/ReplyTab.jsx'
-import { Readiness } from './components/Extras.jsx'
+import { Readiness, ThemeToggle, HowItWorks, Filters } from './components/Extras.jsx'
 
 const TABS = { Points: PointsTab, Brief: BriefTab, Checklist: ChecklistTab, Questions: QuestionsTab, Reply: ReplyTab }
 
@@ -17,6 +17,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [tab, setTab] = useState('Points')
   const [active, setActive] = useState(null)
+  const [filter, setFilter] = useState(null)
 
   // Components change a copy of the review, so React sees a new object.
   const update = (change) =>
@@ -34,6 +35,7 @@ export default function App() {
       setReview({ ...createReview(text, result), ticked: {}, reworded: {}, skipped: [], added: [] })
       setTab('Points')
       setActive(null)
+      setFilter(null)
       window.scrollTo(0, 0)
     } catch {
       setError('Something went wrong while reading the message. Try again.')
@@ -44,6 +46,7 @@ export default function App() {
   function pick(id) {
     setTab('Points')
     setActive(id)
+    setFilter(null)
     setTimeout(() => document.getElementById(`card-${id}`)?.scrollIntoView({ block: 'nearest' }))
   }
 
@@ -59,12 +62,15 @@ export default function App() {
       <header className="border-b-2 border-ink bg-sheet">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <span className="font-display text-2xl font-bold">BriefReady</span>
+          <div className="ml-auto flex items-center gap-3">
+          {!review && DEMO && <span className="text-sm text-soft">Demo mode</span>}
+          <ThemeToggle />
           {review && (
             <button className="btn" onClick={() => window.confirm('Start over? This review will be lost.') && setReview(null)}>
               New message
             </button>
           )}
-          {!review && DEMO && <span className="text-sm text-soft">Demo mode</span>}
+          </div>
         </div>
       </header>
 
@@ -72,6 +78,7 @@ export default function App() {
         <>
           {error && <p role="alert" className="mx-auto mt-4 max-w-6xl px-4 text-gap">{error}</p>}
           <PasteScreen onRead={read} busy={busy} />
+          <HowItWorks />
         </>
       ) : (
         <main className="mx-auto max-w-6xl px-4 py-5">
@@ -84,11 +91,7 @@ export default function App() {
             <SourcePane review={review} active={active} onPick={pick} />
             <div className="min-w-0">
               {review.mode !== 'rules' && (
-                <p className="mb-3 text-sm">
-                  <span className="font-bold text-ok">{counts.confirmed} confirmed</span>,{' '}
-                  <span className="font-bold text-warn">{counts.unclear} unclear</span>,{' '}
-                  <span className="font-bold text-gap">{counts.missing} missing</span>
-                </p>
+                <Filters counts={counts} value={filter} onChange={(f) => { setFilter(f); setTab('Points') }} />
               )}
               <Readiness review={review} />
               <nav className="mb-4 flex gap-1 overflow-x-auto border-b-2 border-ink" aria-label="Review sections">
@@ -103,7 +106,7 @@ export default function App() {
                   </button>
                 ))}
               </nav>
-              <Panel review={review} update={update} active={active} setActive={setActive} />
+              <Panel review={review} update={update} active={active} setActive={setActive} filter={filter} />
             </div>
           </div>
         </main>
