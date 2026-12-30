@@ -82,4 +82,9 @@ Claude (Anthropic) wrote the first version of this front end from our Round 1 pl
 `api/extract.js` and `api/reply.js` run as Vercel Functions and call Google's Gemini API. `server/` holds
 the checks, the AI instructions and the output tidying. Setup steps are in [BACKEND_SETUP.md](BACKEND_SETUP.md).
 
+## Supriyanshi G: backend and AI
+
+- Co-wrote the Round 1 plan
+- Added the backend, written by Claude (Anthropic), to the repository
+
 Claude (Anthropic) also wrote the first version of this backend.
