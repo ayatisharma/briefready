@@ -75,7 +75,7 @@ phone masking (`src/lib/mask.js` can be imported there) and keep the API key.
 
 ## AI tools disclosure
 
-Claude (Anthropic) wrote the first version of this front end from our Round 1 plan.
+Claude (Anthropic) wrote the first version of the front end and backend from our Round 1 plan.
 
 ## Backend
 
