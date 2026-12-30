@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { isActive, unusedSentences, vagueHits } from '../lib/rules.js'
+import { statusOf, unusedSentences, vagueHits } from '../lib/rules.js'
 import { overlaps } from '../lib/text.js'
 
 // Cut the text at every span edge so overlapping highlights still render correctly.
@@ -12,7 +12,7 @@ function Marked({ text, spans, unused, onPick }) {
     if (hits.length) {
       const hit = hits.find((h) => h.active) || hits[0]
       return (
-        <mark key={start} className={hit.active ? 'active' : ''} onClick={() => hit.id && onPick(hit.id)}>{body}</mark>
+        <mark key={start} className={`${hit.tone || ''} ${hit.active ? 'active' : ''}`} onClick={() => hit.id && onPick(hit.id)}>{body}</mark>
       )
     }
     if (unused.some((s) => overlaps(s, piece)))
@@ -41,7 +41,7 @@ export default function SourcePane({ review, active, onPick }) {
             : review.items.filter((i) => i.doc === doc && !i.removed).flatMap((i) =>
                 i.occurrences
                   .filter((_, n) => i.chosen === null || i.chosen === n)
-                  .map((s) => ({ ...s, id: i.id, active: active === i.id })),
+                  .map((s) => ({ ...s, id: i.id, active: active === i.id, tone: statusOf(i, review) === 'unclear' ? 'warn' : 'ok' })),
               )
         const unused = review.mode === 'rules' ? [] : unusedSentences(review, doc)
         anyUnused ||= unused.length > 0
@@ -57,7 +57,7 @@ export default function SourcePane({ review, active, onPick }) {
       <p className="mt-3 text-xs text-soft">
         {review.mode === 'rules'
           ? 'Highlighted words are on the vague-word list.'
-          : `Highlights back a point.${anyUnused ? ' Wavy underlines are sentences nothing uses yet, so check them.' : ''}`}
+          : `Green underline: confirmed. Amber: unclear.${anyUnused ? ' Wavy underlines are sentences nothing uses yet, so check them.' : ''}`}
       </p>
     </section>
   )

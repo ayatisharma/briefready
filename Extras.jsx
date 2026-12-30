@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react'
-import { CATEGORIES, categoryState } from '../lib/rules.js'
+import { CATEGORIES, categoryState, vagueHits } from '../lib/rules.js'
 
 const SETTLED = ['confirmed', 'yours', 'na']
+const BLOCK = { confirmed: 'bg-ok', yours: 'bg-ink', na: 'bg-ink/30', unclear: 'bg-warn', missing: 'bg-gap' }
 
 /** How many of the seven decisions no longer need an answer. */
 export function Readiness({ review }) {
   const open = CATEGORIES.filter((c) => !SETTLED.includes(categoryState(c.id, review).status))
   const done = CATEGORIES.length - open.length
   return (
-    <div className="mb-4">
+    <div className="no-print mb-4">
       <p className="text-sm font-semibold">{done} of {CATEGORIES.length} decisions settled</p>
-      <progress className="mt-1 h-2 w-full accent-ok" max={CATEGORIES.length} value={done} aria-label="Brief readiness" />
+      <div className="mt-1 flex gap-1" aria-hidden="true">
+        {CATEGORIES.map((c) => (
+          <span key={c.id} title={c.name} className={`h-3 flex-1 rounded-sm ${BLOCK[categoryState(c.id, review).status]}`} />
+        ))}
+      </div>
       {open.length > 0 && <p className="text-xs text-soft">Still open: {open.map((c) => c.name.toLowerCase()).join(', ')}</p>}
     </div>
   )
@@ -88,7 +93,7 @@ export function HowItWorks() {
 export function Filters({ counts, value, onChange }) {
   const colour = { confirmed: 'text-ok', unclear: 'text-warn', missing: 'text-gap' }
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter points">
+    <div className="no-print mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter points">
       {Object.entries(counts).map(([key, n]) => (
         <button
           key={key}
@@ -100,6 +105,65 @@ export function Filters({ counts, value, onChange }) {
         </button>
       ))}
       {value && <button className="link" onClick={() => onChange(null)}>Show all</button>}
+    </div>
+  )
+}
+
+export function VagueHint({ text }) {
+  const words = [...new Set(vagueHits(text).map((h) => h.term))]
+  if (!words.length) return null
+  return (
+    <p className="mt-3 text-sm" aria-live="polite">
+      Vague words so far:{' '}
+      {words.map((w) => <span key={w} className="mr-1 inline-block rounded bg-marker px-2 font-semibold">{w}</span>)}
+    </p>
+  )
+}
+
+export function PrintButton() {
+  return <button className="btn" onClick={() => window.print()}>Print or save PDF</button>
+}
+
+const PARTS = [
+  ['Build a '], ['modern', 'unclear'], [' '], ['website for our bakery', 'confirmed'], [' '], ['quickly', 'unclear'],
+  ['. We need '], ['an online menu and a contact form', 'confirmed'], ['. '], ['I’ll send photos', 'confirmed'], ['.'],
+]
+const NOTES = {
+  confirmed: ['Confirmed', 'Stated in the message, shown with the exact words.'],
+  unclear: ['Unclear', 'Said, but open to more than one reading.'],
+  missing: ['Missing', 'Nothing about budget, text or when it counts as done.'],
+}
+
+/** The home page example: a message being marked up. Pick a label to focus on it. */
+export function HeroDemo() {
+  const [focus, setFocus] = useState(null)
+  let order = 0
+  return (
+    <div className="mt-8">
+      <p className="sheet -rotate-1 p-5 text-lg leading-10">
+        {PARTS.map(([text, kind], i) =>
+          kind ? (
+            <span key={i} className={`hl hl-${kind} ${focus && focus !== kind ? 'hl-off' : ''}`} style={{ animationDelay: `${0.3 + order++ * 0.45}s` }}>
+              {text}
+            </span>
+          ) : (
+            text
+          ),
+        )}
+      </p>
+      <div className="mt-5 space-y-2">
+        {Object.entries(NOTES).map(([key, [name, meaning]]) => (
+          <button
+            key={key}
+            aria-pressed={focus === key}
+            onClick={() => setFocus(focus === key ? null : key)}
+            className={`tile tile-${key} ${focus === key ? 'translate-x-2' : ''}`}
+          >
+            <span className="font-display font-semibold">{name}</span>
+            <span className="block text-sm">{meaning}</span>
+          </button>
+        ))}
+      </div>
     </div>
   )
 }

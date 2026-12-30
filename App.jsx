@@ -59,11 +59,11 @@ export default function App() {
 
   return (
     <>
-      <header className="border-b-2 border-ink bg-sheet">
+      <header className="masthead">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <span className="font-display text-2xl font-bold">BriefReady</span>
           <div className="ml-auto flex items-center gap-3">
-          {!review && DEMO && <span className="text-sm text-soft">Demo mode</span>}
+          {!review && DEMO && <span className="text-sm text-white/80">Demo mode</span>}
           <ThemeToggle />
           {review && (
             <button className="btn" onClick={() => window.confirm('Start over? This review will be lost.') && setReview(null)}>
