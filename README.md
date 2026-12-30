@@ -1,3 +1,4 @@
+
 # BriefReady (front end) by AYATI SHARMA
 
 Turns a vague client message into a brief that shows its proof. Team Quantum Duo.
@@ -57,6 +58,19 @@ phone masking (`src/lib/mask.js` can be imported there) and keep the API key.
 - The vague-word list and negation check are simple and will miss or over-flag some cases.
 - The review lives in memory only. Refreshing the page clears it.
 - English only.
+  ## Ayati Sharma: frontend and user experience
+
+- Co-wrote the Round 1 plan
+- Set up the GitHub repository and uploaded the front end
+- Added these features, written with Claude:
+  - Readiness bar
+  - WhatsApp and email drafts for the questions
+  - Brief download
+  - Dark mode
+  - Status filters
+  - "How it works" section and highlight animation
+- Tested the features on the live site
+-Deployed the live site
 
 ## AI tools disclosure
 
