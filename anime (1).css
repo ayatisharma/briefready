@@ -1,0 +1,35 @@
+/* BriefReady anime + 3D layer: visual only. Import after index.css */
+:root{--a-pink:#ff5c93;--a-cyan:#35c8f5;--a-violet:#7b5cf0;--a-sun:#ffc14d}
+body{background:radial-gradient(#16213f1f 1px,#0000 1px) 0 0/22px 22px,
+ linear-gradient(180deg,#cfe6ff 0%,#eadbff 38%,#ffd9e6 68%,#ffe9c2 100%) fixed;min-height:100vh}
+html.dark body{background:radial-gradient(#ffffff26 1px,#0000 1px) 0 0/34px 34px,
+ linear-gradient(180deg,#0b0d26,#241a52 45%,#59245f 75%,#8c3a58) fixed}
+/* light rays and horizon grid, behind everything */
+body::before{content:"";position:fixed;inset:-60%;z-index:-1;pointer-events:none;
+ background:repeating-conic-gradient(#ffffff59 0 2deg,#0000 2deg 11deg);animation:a-spin 120s linear infinite}
+html.dark body::before{opacity:.18}
+body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:30vh;z-index:-1;pointer-events:none;
+ transform:perspective(300px) rotateX(60deg);transform-origin:bottom;
+ background:linear-gradient(#7b5cf066 2px,#0000 2px) 0 0/100% 44px,linear-gradient(90deg,#7b5cf066 2px,#0000 2px) 0 0/64px 100%;
+ -webkit-mask-image:linear-gradient(#0000,#000);mask-image:linear-gradient(#0000,#000);animation:a-run 2.5s linear infinite}
+.masthead,html.dark .masthead{background:linear-gradient(105deg,#16213f 45%,#41257a 72%,#a8357a);
+ border-bottom:0;box-shadow:0 4px 0 var(--a-pink),0 8px 0 var(--a-cyan),0 16px 24px #16213f40}
+/* anime title-card lettering */
+.title-mark{background:linear-gradient(transparent 62%,#fbe07a 62%);text-shadow:2px 2px 0 #fff,4px 4px 0 var(--a-pink),6px 6px 0 var(--a-cyan)}
+html.dark .title-mark{background:linear-gradient(transparent 62%,#6b5610 62%);text-shadow:3px 3px 0 var(--a-violet),6px 6px 0 #00000080}
+/* thick 3D cards */
+.sheet,details.sheet:hover{box-shadow:3px 3px 0 var(--color-ink),7px 7px 0 var(--a-pink),11px 11px 0 var(--a-cyan),18px 22px 30px #16213f33;
+ transform-style:preserve-3d;will-change:transform}
+.btn-main{background:linear-gradient(100deg,#41257a,#a8357a);color:#fff;box-shadow:0 5px 0 var(--color-ink)}
+.btn-main:hover:not(:disabled){background:linear-gradient(100deg,#5a35a8,#d0437f);box-shadow:0 7px 0 var(--color-ink)}
+.tile{box-shadow:4px 4px 0 #16213f33}
+#root>section li,#root>section h2+div{border-radius:6px}
+#root>section ol>li{border-top:0;border-left:6px solid var(--a-violet);background:var(--color-sheet);padding:12px 14px;box-shadow:5px 5px 0 var(--a-cyan)}
+#root>section ol>li:nth-child(3n+2){border-color:var(--a-pink);box-shadow:5px 5px 0 var(--a-sun)}
+#root>section ol>li:nth-child(3n){border-color:var(--a-sun);box-shadow:5px 5px 0 var(--a-pink)}
+.a-petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:100% 0;background:#ff8fb6;opacity:.75;z-index:-1;pointer-events:none;animation:a-fall linear infinite}
+@keyframes a-spin{to{transform:rotate(360deg)}}
+@keyframes a-run{to{background-position:0 44px,0 0}}
+@keyframes a-fall{to{transform:translate3d(-18vw,110vh,0) rotate3d(1,1,1,720deg)}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}.a-petal{display:none}}
+@media print{body{background:#fff!important}body::before,body::after,.a-petal{display:none}}
