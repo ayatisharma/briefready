@@ -1,5 +1,5 @@
 
-# BriefReady (front end) by Ayati Sharma
+# BriefReady (front end) by Ayati Sharma (backend) by Supriyanshi G
 
 Turns a vague client message into a brief that shows its proof. Team Quantum Duo.
 
@@ -72,6 +72,7 @@ phone masking (`src/lib/mask.js` can be imported there) and keep the API key.
 - Tested the features on the live site
 -Deployed the live site
  - Animated home page example, status-coloured highlights and a visual refresh
+    - Dice game and label quiz, written with Claude
 
 ## AI tools disclosure
 
