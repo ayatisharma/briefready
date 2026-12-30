@@ -89,4 +89,4 @@ the checks, the AI instructions and the output tidying. Setup steps are in [BACK
 - Added the API tests and the smoke test script
 - Updated the Vite config so the backend can run locally
 - Set up the environment variable template and `.gitignore`
-- Documented the backend in the README
+- Documented the backend in the README.
