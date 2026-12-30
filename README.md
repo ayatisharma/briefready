@@ -71,6 +71,7 @@ phone masking (`src/lib/mask.js` can be imported there) and keep the API key.
   - "How it works" section and highlight animation
 - Tested the features on the live site
 -Deployed the live site
+ - Animated home page example, status-coloured highlights and a visual refresh
 
 ## AI tools disclosure
 
