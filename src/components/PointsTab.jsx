@@ -63,11 +63,13 @@ function Card({ item, review, update, active, setActive }) {
 }
 
 export default function PointsTab(props) {
-  const { review, update } = props
+  const { review, update, filter } = props
   const open = CATEGORIES.map((c) => ({ ...c, ...categoryState(c.id, review) })).filter(
-    (c) => !['confirmed', 'unclear'].includes(c.status),
+    (c) => !['confirmed', 'unclear'].includes(c.status) && (!filter || c.status === filter),
   )
-  const items = review.items.filter((i) => !i.supersededBy)
+  const items = review.items.filter(
+    (i) => !i.supersededBy && (!filter || (!i.removed && statusOf(i, review) === filter)),
+  )
   const conflicts = review.conflicts.filter((c) =>
     c.itemIds.every((id) => isActive(review.items.find((i) => i.id === id))),
   )
@@ -75,7 +77,7 @@ export default function PointsTab(props) {
 
   return (
     <div className="space-y-7">
-      {conflicts.map((c) => (
+      {(!filter || filter === 'unclear') && conflicts.map((c) => (
         <section key={c.id} className="rounded-md border-2 border-warn bg-warn-bg p-4">
           <h2 className="text-lg">These two may not both be true</h2>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -99,7 +101,7 @@ export default function PointsTab(props) {
         </section>
       )}
 
-      <section>
+      {(!filter || filter === 'missing') && <section>
         <h2 className="mb-1 text-xl">{review.mode === 'rules' ? 'Seven things to check' : 'What it doesn’t say'}</h2>
         {review.mode === 'rules' && <p className="mb-3 text-sm text-soft">Tick what the message covers.</p>}
         <ul className="mt-3 space-y-3">
@@ -127,9 +129,9 @@ export default function PointsTab(props) {
               </div>
             </li>
           ))}
-          {!open.length && <li className="text-sm text-soft">All seven decisions have something against them.</li>}
+          {!open.length && <li className="text-sm text-soft">{filter ? 'Nothing is missing.' : 'All seven decisions have something against them.'}</li>}
         </ul>
-      </section>
+      </section>}
     </div>
   )
 }

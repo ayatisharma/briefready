@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { buildQuestions, questionsToText } from '../lib/output.js'
 import { CopyButton, InlineEdit } from './ui.jsx'
+import { SendLinks } from './Extras.jsx'
 
 export const questionList = (review) => {
   const all = [...buildQuestions(review), ...review.added].map((q) => ({ ...q, text: review.reworded[q.id] || q.text }))
@@ -18,6 +19,7 @@ export default function QuestionsTab({ review, update }) {
         <CopyButton label="Copy questions" text={questionsToText(send)} disabled={!send.length} />
       </div>
       <p className="mt-1 text-sm text-soft">Most blocking first, five at most. Nothing is sent for you.</p>
+      {send.length > 0 && <SendLinks text={questionsToText(send)} />}
 
       <ol className="mt-4 list-decimal space-y-4 pl-5">
         {send.map((q) => (

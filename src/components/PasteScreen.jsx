@@ -2,14 +2,9 @@ import { useState } from 'react'
 import { mask } from '../lib/mask.js'
 import { SAMPLES } from '../lib/demo.js'
 import { DEMO } from '../lib/api.js'
-import { STATUS } from './ui.jsx'
+import { VagueHint, HeroDemo } from './Extras.jsx'
 
 const LIMIT = 4000
-const MEANING = {
-  confirmed: 'Stated in the message, shown with the exact words.',
-  unclear: 'Said, but open to more than one reading.',
-  missing: 'Needed, and the message says nothing about it.',
-}
 
 export default function PasteScreen({ onRead, busy }) {
   const [text, setText] = useState('')
@@ -26,14 +21,7 @@ export default function PasteScreen({ onRead, busy }) {
         <p className="mt-5 max-w-md text-lg text-soft">
           Paste a client’s message. See what they really said, what is open to guessing, and what to ask before you start.
         </p>
-        <dl className="mt-8 space-y-3">
-          {Object.entries(MEANING).map(([key, meaning]) => (
-            <div key={key} className={`rounded-r-md border-l-4 p-3 ${STATUS[key].box}`}>
-              <dt className="font-display font-semibold">{STATUS[key].name}</dt>
-              <dd className="text-sm">{meaning}</dd>
-            </div>
-          ))}
-        </dl>
+        <HeroDemo />
       </section>
 
       <form
@@ -63,6 +51,8 @@ export default function PasteScreen({ onRead, busy }) {
             <button type="button" key={s.id} className="link" onClick={() => setText(s.text)}>{s.name}</button>
           ))}
         </div>
+
+        <VagueHint text={masked} />
 
         {hidden > 0 && (
           <div className="mt-4 rounded-md bg-marker/40 p-3 text-sm">

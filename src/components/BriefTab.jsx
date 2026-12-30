@@ -1,6 +1,7 @@
 import { buildBrief, briefToText } from '../lib/output.js'
 import { CATEGORIES, categoryState, isActive, isFound, statusOf } from '../lib/rules.js'
 import { CopyButton, Status } from './ui.jsx'
+import { DownloadButton, PrintButton } from './Extras.jsx'
 
 export function BriefTab({ review }) {
   const sections = buildBrief(review)
@@ -8,7 +9,11 @@ export function BriefTab({ review }) {
     <div className="sheet p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl">Project brief</h2>
-        <CopyButton label="Copy brief" text={briefToText(sections)} />
+        <div className="flex flex-wrap gap-2">
+          <PrintButton />
+          <DownloadButton text={briefToText(sections)} />
+          <CopyButton label="Copy brief" text={briefToText(sections)} />
+        </div>
       </div>
       <p className="mt-1 text-sm text-soft">A draft, not a legal contract. Only the client’s confirmed words and your own entries appear here.</p>
       {sections.map((s) => (
