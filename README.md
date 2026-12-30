@@ -84,7 +84,9 @@ the checks, the AI instructions and the output tidying. Setup steps are in [BACK
 
 ## Supriyanshi G: backend and AI
 
-- Co-wrote the Round 1 plan
-- Added the backend, written by Claude (Anthropic), to the repository
-
-Claude (Anthropic) also wrote the first version of this backend.
+- Co-wrote the Round 1 plan (problem, workflow and architecture)
+- Added the API routes (`api/`) and server modules (`server/`) to the repository
+- Added the API tests and the smoke test script
+- Updated the Vite config so the backend can run locally
+- Set up the environment variable template and `.gitignore`
+- Documented the backend in the README
