@@ -76,3 +76,10 @@ phone masking (`src/lib/mask.js` can be imported there) and keep the API key.
 ## AI tools disclosure
 
 Claude (Anthropic) wrote the first version of this front end from our Round 1 plan.
+
+## Backend
+
+`api/extract.js` and `api/reply.js` run as Vercel Functions and call Google's Gemini API. `server/` holds
+the checks, the AI instructions and the output tidying. Setup steps are in [BACKEND_SETUP.md](BACKEND_SETUP.md).
+
+Claude (Anthropic) also wrote the first version of this backend.
